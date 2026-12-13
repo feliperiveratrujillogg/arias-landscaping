@@ -331,6 +331,28 @@ const MAX_PHOTO_MB = 10;
           throw err;
         }
       }
+      // Lead tracker: drop the lead into the Arias tracker (non-blocking, never affects the customer)
+      try {
+        const q = new URLSearchParams(location.search);
+        const intake = {
+          name: $("#name").value.trim(),
+          phone: $("#phone").value.trim(),
+          email: $("#email").value.trim(),
+          street: $("#address").value.trim(),
+          city: $("#city").value.trim(),
+          state: "GA",
+          zip: $("#zip").value.trim(),
+          service: $$('input[name="Services Needed"]:checked').map((c) => c.value).join(", "),
+          timeline: ($("#timing") && $("#timing").value) || "",
+          scope: [$("#details").value.trim(), "Property: " + form.elements["Property Type"].value, "Prefers: " + form.elements["Preferred Contact Method"].value].filter(Boolean).join("\n"),
+          page: location.href,
+          utm_source: q.get("utm_source") || "",
+          fbclid: q.get("fbclid") || "",
+          gclid: q.get("gclid") || "",
+          _gotcha: $("#hp-website").value
+        };
+        fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(intake), keepalive: true }).catch(() => {});
+      } catch (_) {}
       // Meta Pixel: count this as a website lead for the ads
       try {
         if (typeof fbq === "function") {
