@@ -331,6 +331,13 @@ const MAX_PHOTO_MB = 10;
           throw err;
         }
       }
+      // Meta Pixel: count this as a website lead for the ads
+      try {
+        if (typeof fbq === "function") {
+          const svc = Array.from(form.querySelectorAll('input[name="Services Needed"]:checked')).map((c) => c.value).join(", ");
+          fbq("track", "Lead", { content_name: "Free Quote Request", content_category: svc || "Not specified" });
+        }
+      } catch (_) {}
       form.hidden = true;
       const success = $("#form-success");
       const noteEl = $("#success-note");
@@ -501,5 +508,10 @@ const MAX_PHOTO_MB = 10;
         "We may still be able to help depending on the project. Send us a request and we'll let you know.",
         "Request Services Anyway", result.parts, result.label);
     }
+  });
+  // Meta Pixel: phone taps count as Contact events
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a && typeof fbq === "function") { try { fbq("track", "Contact", { content_name: "Phone call" }); } catch (_) {} }
   });
 })();
