@@ -14,3 +14,6 @@ Static site (plain HTML/CSS/JS, no build step). Hosted on Vercel.
 - **Hero video:** replace `videos/hero.mp4` (and `videos/hero-poster.jpg`). Keep it short, muted, ~720px wide, under ~2 MB. The dark overlay is `.hero-media::after` in `styles.css`.
 - **Form email:** submissions go through Formspree to ariaslandscaping912@gmail.com. The form ID is `FORM_ENDPOINT` at the top of `script.js`; the destination email is managed in the Formspree dashboard.
 - **Site URL:** if the domain changes, update the `canonical`, `og:url`, `og:image` and JSON-LD `url` values in `index.html`.
+
+- Lead tracker: password-protected at /tracker (leads + marketing), backed by Upstash Redis via api/*.js. The quote form also posts to /api/intake so leads land there instantly. Env vars live in Vercel: TRACKER_PASSWORD, AUTH_SECRET, SERVICE_KEY, KV_REST_API_URL, KV_REST_API_TOKEN.
+- 
