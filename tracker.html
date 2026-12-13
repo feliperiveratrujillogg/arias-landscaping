@@ -288,8 +288,11 @@ a.phone{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:
       <div class="fg"><label>Budget / day ($)</label><input id="m-meta-budget" inputmode="numeric" autocomplete="off"></div>
     </div>
     <div class="frow">
-      <div class="fg"><label>Spend ($)</label><input id="m-meta-spend" inputmode="numeric" autocomplete="off"></div>
-      <div class="fg"><label>Leads</label><input id="m-meta-leads" inputmode="numeric" autocomplete="off"></div>
+      <div class="fg"><label>Spend last 7d ($)</label><input id="m-meta-spend" inputmode="numeric" autocomplete="off"></div>
+      <div class="fg"><label>Leads (all time)</label><input id="m-meta-leads" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Spend all time ($)</label><input id="m-meta-spendall" inputmode="numeric" autocomplete="off"></div>
     </div>
     <div class="sect-h" style="margin-top:4px">Google</div>
     <div class="frow">
@@ -542,9 +545,12 @@ function renderMkt(){
   var now=Date.now(),wk=0;leads.forEach(function(l){var d=l.dateIn?new Date(l.dateIn+"T00:00:00").getTime():(l.createdAt||0);if(now-d<=7*864e5)wk++;});
   var totalSpend=(mkt&&((Number(mkt.metaSpend)||0)+(Number(mkt.googSpend)||0)))||0;
   var allSpend=(mkt&&((Number(mkt.metaSpendAll)||0)+(Number(mkt.googSpendAll)||0)))||0;
+  // All-time view: ad leads = what Meta reports all time (synced), falling back to leads tagged as ad sources in the tracker
+  var adLeadsAll=(mkt&&mkt.metaLeads!=null?Number(mkt.metaLeads):0)+(mkt&&mkt.googLeads!=null?Number(mkt.googLeads):0);
+  if(!adLeadsAll)adLeadsAll=leads.filter(function(l){var x=(l.source||"").toLowerCase();return x==="facebook ad"||x==="google ads";}).length;
   var sect0=el("div");
   var srow=el("div","stats");
-  [["Leads (7d)",wk,""],["Ad spend",totalSpend?usd.format(totalSpend):"$0",mkt&&mkt.period?mkt.period:"",true],["All-time spend",allSpend?usd.format(allSpend):"$0","Meta + Google",true],["Cost / lead",(totalSpend&&wk)?usd.format(Math.round(totalSpend/wk)):"—","est.",true]]
+  [["Ad spend",allSpend?usd.format(allSpend):"$0","all time",true],["Ad leads",adLeadsAll,"all time"],["Cost / lead",(allSpend&&adLeadsAll)?usd.format(Math.round(allSpend/adLeadsAll)):"—","all time",true],["Leads (7d)",wk,"all sources"]]
   .forEach(function(d){var t=el("div","stat"+(d[3]?" gold":""));t.appendChild(el("div","k",d[0]));t.appendChild(el("div","v",String(d[1])));if(d[2])t.appendChild(el("div","s",d[2]));srow.appendChild(t);});
   sect0.appendChild(srow);wrap.appendChild(sect0);
 
@@ -565,10 +571,10 @@ function renderMkt(){
   var cc=el("div","chcards");
   var metaLeadCount=leads.filter(function(l){return (l.source||"").toLowerCase()==="facebook ad";}).length;
   var googLeadCount=leads.filter(function(l){return (l.source||"").toLowerCase()==="google ads";}).length;
-  cc.appendChild(channelCard("Meta",mkt&&mkt.metaStatus?mkt.metaStatus:"Active",mkt&&mkt.metaBudget!=null?mkt.metaBudget:DEFAULT_META_BUDGET,[["Spend",mkt&&mkt.metaSpend!=null?usd.format(mkt.metaSpend):"—"],["Leads",metaLeadCount]]));
-  cc.appendChild(channelCard("Google",mkt&&mkt.googStatus?mkt.googStatus:"Paused",mkt&&mkt.googBudget!=null?mkt.googBudget:DEFAULT_GOOG_BUDGET,[["Spend",mkt&&mkt.googSpend!=null?usd.format(mkt.googSpend):"—"],["Clicks",mkt&&mkt.googClicks!=null?mkt.googClicks:"—"],["Leads",googLeadCount]]));
+  cc.appendChild(channelCard("Meta",mkt&&mkt.metaStatus?mkt.metaStatus:"Active",mkt&&mkt.metaBudget!=null?mkt.metaBudget:DEFAULT_META_BUDGET,[["Spend (all time)",mkt&&mkt.metaSpendAll!=null?usd.format(mkt.metaSpendAll):"—"],["Spend (7d)",mkt&&mkt.metaSpend!=null?usd.format(mkt.metaSpend):"—"],["Leads (all time)",mkt&&mkt.metaLeads!=null?mkt.metaLeads:metaLeadCount]]));
+  cc.appendChild(channelCard("Google",mkt&&mkt.googStatus?mkt.googStatus:"Paused",mkt&&mkt.googBudget!=null?mkt.googBudget:DEFAULT_GOOG_BUDGET,[["Spend (all time)",mkt&&mkt.googSpendAll!=null?usd.format(mkt.googSpendAll):"—"],["Clicks",mkt&&mkt.googClicks!=null?mkt.googClicks:"—"],["Leads",mkt&&mkt.googLeads!=null?mkt.googLeads:googLeadCount]]));
   sect2.appendChild(cc);
-  if(mkt&&mkt.period)sect2.appendChild(el("div","note","Figures: "+esc(mkt.period)+(mkt.updatedAt?" · updated "+fmtDate(new Date(mkt.updatedAt).toISOString()):"")));
+  if(mkt&&mkt.updatedAt)sect2.appendChild(el("div","note","All-time figures from Ads Manager · synced "+new Date(mkt.updatedAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})));
   else sect2.appendChild(el("div","note","Tap “Update numbers” to log spend and leads."));
   wrap.appendChild(sect2);
 
@@ -585,7 +591,7 @@ window.openMkt=function(){
   var m=mkt||{};
   $("m-period").value=m.period||"Last 7 days";
   $("m-meta-status").value=m.metaStatus||"Active";$("m-meta-budget").value=m.metaBudget!=null?m.metaBudget:DEFAULT_META_BUDGET;
-  $("m-meta-spend").value=m.metaSpend!=null?m.metaSpend:"";$("m-meta-leads").value=m.metaLeads!=null?m.metaLeads:"";
+  $("m-meta-spend").value=m.metaSpend!=null?m.metaSpend:"";$("m-meta-leads").value=m.metaLeads!=null?m.metaLeads:"";$("m-meta-spendall").value=m.metaSpendAll!=null?m.metaSpendAll:"";
   $("m-goog-status").value=m.googStatus||"Paused";$("m-goog-budget").value=m.googBudget!=null?m.googBudget:DEFAULT_GOOG_BUDGET;
   $("m-goog-spend").value=m.googSpend!=null?m.googSpend:"";$("m-goog-clicks").value=m.googClicks!=null?m.googClicks:"";$("m-goog-leads").value=m.googLeads!=null?m.googLeads:"";
   $("mktOv").classList.add("open");};
@@ -595,7 +601,7 @@ window.saveMkt=function(){
   var btn=$("mktSave");btn.disabled=true;
   var data={period:val("m-period"),metaStatus:$("m-meta-status").value,metaBudget:num("m-meta-budget"),metaSpend:num("m-meta-spend"),metaLeads:num("m-meta-leads"),
     googStatus:$("m-goog-status").value,googBudget:num("m-goog-budget"),googSpend:num("m-goog-spend"),googClicks:num("m-goog-clicks"),googLeads:num("m-goog-leads"),
-    metaSpendAll:(mkt&&mkt.metaSpendAll!=null)?mkt.metaSpendAll:null,googSpendAll:(mkt&&mkt.googSpendAll!=null)?mkt.googSpendAll:null,updatedAt:Date.now()};
+    metaSpendAll:num("m-meta-spendall")!=null?num("m-meta-spendall"):((mkt&&mkt.metaSpendAll!=null)?mkt.metaSpendAll:null),googSpendAll:(mkt&&mkt.googSpendAll!=null)?mkt.googSpendAll:null,updatedAt:Date.now()};
   api("marketing",{method:"POST",body:{data:data}}).then(function(){btn.disabled=false;closeMkt();toast("Saved");refreshSoon();}).catch(function(e){btn.disabled=false;onErr(e);});
 };
 
