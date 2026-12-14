@@ -73,7 +73,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tab:not(.active) .c{background:var(--card);color:var(--faint);}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 0 4px;}
-@media (max-width:580px){.stats{grid-template-columns:repeat(2,1fr);}}
+#statsRow{grid-template-columns:repeat(6,1fr);}
+@media (max-width:900px){#statsRow{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:580px){.stats,#statsRow{grid-template-columns:repeat(2,1fr);}}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;min-width:0;}
 .stat .k{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);}
 .stat .v{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums;}
@@ -383,7 +385,10 @@ function sourceCounts(){var m={};leads.forEach(function(l){var k=(l.source||"Oth
 function renderStats(){
   var s=stats();
   var row=$("statsRow");row.hidden=false;row.innerHTML="";
-  [["Leads",s.total,""],["Active",s.active,"New + Contacted + Quoted"],["Won",s.won,""],["Pipeline",s.value?usd.format(s.value):"$0","est. value",true]]
+  var allSpend=(mkt&&((Number(mkt.metaSpendAll)||0)+(Number(mkt.googSpendAll)||0)))||0;
+  var adLeads=(mkt&&mkt.metaLeads!=null?Number(mkt.metaLeads):0)+(mkt&&mkt.googLeads!=null?Number(mkt.googLeads):0);
+  [["Leads",s.total,""],["Active",s.active,"New + Contacted + Quoted"],["Won",s.won,""],["Pipeline",s.value?usd.format(s.value):"$0","est. value",true],
+   ["Ad spend",allSpend?usd.format(allSpend):"$0","all time",true],["Cost / lead",(allSpend&&adLeads)?usd.format(Math.round(allSpend/adLeads)):"—",adLeads?adLeads+" ad leads all time":"all time",true]]
   .forEach(function(d){var t=el("div","stat"+(d[3]?" gold":""));t.appendChild(el("div","k",d[0]));t.appendChild(el("div","v",String(d[1])));if(d[2])t.appendChild(el("div","s",d[2]));row.appendChild(t);});
   $("leadsCount").textContent=s.total;
 }
