@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free On-Site Quote | Arias Landscaping, Savannah GA</title>
+  <meta name="description" content="Get a free on-site landscaping quote in Savannah. Drop your address and Carlos calls you back within 15 minutes. $300 off full yard transformations booked this week.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://ariaslandscapingga.com/quote">
+  <meta name="theme-color" content="#1f6b3a">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Landing page: one job, get the form filled. Mobile first. */
+    .lp-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--gray-200);}
+    .lp-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;}
+    .lp-header img{height:38px;width:auto;}
+    .lp-call{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--green);text-decoration:none;font-size:.95rem;}
+    .lp-call svg{width:18px;height:18px;}
+
+    .lp-hero{background:linear-gradient(180deg,var(--green-light) 0%,#fff 100%);padding:28px 0 8px;}
+    .lp-pill{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px;}
+    .lp-hero h1{font-size:clamp(1.7rem,6vw,2.6rem);margin-bottom:10px;}
+    .lp-hero p.lead{font-size:1.05rem;color:var(--gray-700);margin-bottom:6px;}
+    .lp-points{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;}
+    .lp-points li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--gray-800);}
+    .lp-points svg{flex:none;width:20px;height:20px;color:var(--green);margin-top:2px;}
+
+    .lp-grid{display:grid;gap:20px;}
+    .lp-grid .intro{order:1;} .lp-grid .qcard{order:2;} .lp-grid .more{order:3;}
+    @media (min-width: 900px){
+      .lp-grid{grid-template-columns:1.05fr .95fr;grid-template-areas:"intro form" "more form";gap:0 40px;align-items:start;}
+      .lp-grid .intro{grid-area:intro;} .lp-grid .more{grid-area:more;} .lp-grid .qcard{grid-area:form;position:sticky;top:84px;}
+      .lp-hero{padding:48px 0 24px;}
+    }
+
+    .qcard{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:20px;}
+    @media (min-width:600px){.qcard{padding:26px;}}
+    .qcard h2{font-size:1.25rem;margin-bottom:4px;}
+    .qcard .sub{font-size:.9rem;color:var(--gray-600);margin-bottom:14px;}
+    .qf{display:grid;gap:12px;}
+    .qf label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px;color:var(--gray-900);}
+    .qf input,.qf select{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:1rem;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--off-white);color:var(--gray-900);}
+    .qf input:focus,.qf select:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(31,107,58,.15);}
+    .qf .err{color:var(--red);font-size:.85rem;min-height:1.1em;margin-top:4px;display:none;}
+    .qf .field.bad input,.qf .field.bad select{border-color:var(--red);}
+    .qf .field.bad .err{display:block;}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;}
+    .chips label{margin:0;}
+    .chips input{position:absolute;opacity:0;width:0;height:0;min-height:0;}
+    .chips span{display:inline-block;padding:9px 13px;border:1.5px solid var(--gray-200);border-radius:999px;font-size:.9rem;font-weight:600;color:var(--gray-700);background:#fff;cursor:pointer;user-select:none;}
+    .chips input:checked + span{background:var(--green);border-color:var(--green);color:#fff;}
+    .chips input:focus-visible + span{box-shadow:0 0 0 3px rgba(31,107,58,.25);}
+    .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;}
+    .submit{margin-top:4px;}
+    .submit .btn{width:100%;min-height:56px;font-size:1.05rem;font-weight:800;}
+    .submit .btn[disabled]{opacity:.7;cursor:progress;}
+    .fine{font-size:.8rem;color:var(--gray-600);text-align:center;margin:10px 0 0;}
+    .or{display:flex;align-items:center;gap:10px;color:var(--gray-400);font-size:.8rem;margin:14px 0 10px;}
+    .or::before,.or::after{content:"";flex:1;height:1px;background:var(--gray-200);}
+    .callbtn{width:100%;min-height:52px;font-weight:700;}
+    .status{margin-top:10px;font-size:.92rem;color:var(--red);display:none;}
+    .status.show{display:block;}
+
+    .done{display:none;text-align:center;padding:14px 4px;}
+    .done.show{display:block;}
+    .done .big{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 12px;}
+    .done .big svg{width:34px;height:34px;}
+    .done h2{font-size:1.4rem;}
+    .done p{color:var(--gray-700);}
+
+    .ba{margin:8px 0 0;}
+    .ba figure{margin:0;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--gray-100);}
+    .ba .pair{display:grid;grid-template-columns:1fr 1fr;}
+    .ba .cell img{position:static !important;inset:auto;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;}
+    .ba .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;}
+    .ba .cell{position:relative;}
+    .ba figcaption{padding:10px 14px;font-size:.85rem;color:var(--gray-600);}
+
+    .proof{padding:28px 0 20px;}
+    .proof-grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);}
+    .proof .stat{background:var(--off-white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px 10px;text-align:center;}
+    .proof .stat b{display:block;font-size:1.35rem;color:var(--green);}
+    .proof .stat span{font-size:.78rem;color:var(--gray-600);}
+    .areas{font-size:.9rem;color:var(--gray-600);text-align:center;margin:14px 0 0;}
+
+    .lp-footer{border-top:1px solid var(--gray-200);padding:18px 0 calc(18px + env(safe-area-inset-bottom));font-size:.85rem;color:var(--gray-600);text-align:center;}
+    .lp-footer a{color:var(--green);font-weight:600;}
+
+    .sticky-call{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--gray-200);display:flex;gap:10px;}
+    .sticky-call .btn{flex:1;min-height:50px;font-weight:700;}
+    @media (min-width:900px){.sticky-call{display:none;}}
+    body{padding-bottom:84px;}
+    @media (min-width:900px){body{padding-bottom:0;}}
+  </style>
+
+  <!-- Meta Pixel (Arias Landscaping Pixel) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1144275031937792');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'Quote landing page'});
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1144275031937792&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<header class="lp-header">
+  <div class="container">
+    <a href="/" aria-label="Arias Landscaping home"><img src="images/logo.webp" alt="Arias Landscaping" width="480" height="184"></a>
+    <a class="lp-call" href="tel:9126564577">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
+      912-656-4577
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="lp-hero">
+    <div class="container lp-grid">
+      <div class="intro">
+        <span class="lp-pill">$300 off full yard transformations this week</span>
+        <h1>Free on-site quote.<br>Carlos calls you back in 15 minutes.</h1>
+        <p class="lead">Yard cleanups, mulch and pine straw, hedge trimming, weekly or biweekly lawn care across Savannah. Owner operated. We show up when we say we will.</p>
+      </div>
+
+      <div class="more">
+        <ul class="lp-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Fast callback.</strong> Drop your address below and Carlos (the owner, not a secretary) calls within 15 minutes during business hours.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>One price, no surprises.</strong> We quote it in person and that's the number.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Big jobs welcome.</strong> Overgrown lots and full transformations are what we do best.</span></li>
+        </ul>
+
+        <div class="ba">
+          <figure>
+            <div class="pair">
+              <div class="cell"><img src="images/gallery/front-yard-before.webp" alt="Front yard in Savannah before Arias Landscaping" ><span class="tag">Before</span></div>
+              <div class="cell"><img src="images/gallery/front-yard-after.webp" alt="Same front yard after mowing, trimming and fresh mulch" ><span class="tag">After</span></div>
+            </div>
+            <figcaption>Savannah front yard: mowed, hedges trimmed, fresh mulch. One visit.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="qcard" id="quote">
+        <form id="qform" class="qf" novalidate>
+          <h2>Get your free quote</h2>
+          <p class="sub">Takes 30 seconds. Carlos calls you back, usually within 15 minutes.</p>
+
+          <div class="hp" aria-hidden="true"><label for="q-web">Website</label><input type="text" id="q-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+
+          <div class="field">
+            <label for="q-name">Your name</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required placeholder="First and last name">
+            <div class="err">Please enter your name.</div>
+          </div>
+          <div class="field">
+            <label for="q-phone">Phone number</label>
+            <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(912) 555-0123">
+            <div class="err">Please enter a valid phone number so Carlos can call you.</div>
+          </div>
+          <div class="field">
+            <label for="q-address">Property address</label>
+            <input id="q-address" name="address" type="text" autocomplete="street-address" required placeholder="Street address, city">
+            <div class="err">We need the address to quote it accurately.</div>
+          </div>
+          <div class="field">
+            <label>What do you need done?</label>
+            <div class="chips" id="q-services">
+              <label><input type="checkbox" name="service" value="Yard Cleanup"><span>Yard cleanup</span></label>
+              <label><input type="checkbox" name="service" value="Full Yard Transformation"><span>Full transformation</span></label>
+              <label><input type="checkbox" name="service" value="Mulch & Pine Straw"><span>Mulch / pine straw</span></label>
+              <label><input type="checkbox" name="service" value="Hedge Trimming"><span>Hedge trimming</span></label>
+              <label><input type="checkbox" name="service" value="Weekly or Biweekly Lawn Care"><span>Weekly / biweekly mowing</span></label>
+              <label><input type="checkbox" name="service" value="Other"><span>Something else</span></label>
+            </div>
+            <div class="err">Pick at least one.</div>
+          </div>
+          <div class="field">
+            <label for="q-when">How soon?</label>
+            <select id="q-when" name="timeline">
+              <option>As soon as possible</option>
+              <option>This week</option>
+              <option>Within 1-2 weeks</option>
+              <option>Within a month</option>
+              <option>Just getting prices</option>
+            </select>
+          </div>
+
+          <div class="submit"><button type="submit" class="btn btn-primary" id="q-btn">Get my free quote</button></div>
+          <p class="fine">No spam, no sales calls. Just Carlos with a price.</p>
+          <div class="status" id="q-status"></div>
+
+          <div class="or">or</div>
+          <a class="btn btn-outline callbtn" href="tel:9126564577">Call Carlos now: 912-656-4577</a>
+        </form>
+
+        <div class="done" id="qdone" tabindex="-1">
+          <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Got it. Expect a call within 15 minutes.</h2>
+          <p>Carlos is calling from <strong>912-656-4577</strong>, so save the number. Can't wait? Call him now.</p>
+          <a class="btn btn-primary callbtn" href="tel:9126564577">Call Carlos: 912-656-4577</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="container">
+      <div class="proof-grid">
+        <div class="stat"><b>15 min</b><span>callback during business hours</span></div>
+        <div class="stat"><b>Owner</b><span>quotes and runs every job</span></div>
+        <div class="stat"><b>Free</b><span>on-site estimates, always</span></div>
+      </div>
+      <p class="areas">Serving Savannah, Pooler, Port Wentworth, Garden City, Rincon, Richmond Hill, Wilmington Island and the Islands.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-footer">
+  <div class="container">
+    Arias Landscaping · Savannah, GA · <a href="tel:9126564577">912-656-4577</a> · <a href="mailto:ariaslandscaping912@gmail.com">ariaslandscaping912@gmail.com</a>
+  </div>
+</footer>
+
+<div class="sticky-call" id="stickyBar">
+  <a class="btn btn-outline" href="tel:9126564577">Call now</a>
+  <a class="btn btn-primary" href="#quote">Get free quote</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var FORM_ENDPOINT = "https://formspree.io/f/myezbbvr"; // same Formspree form as the main site, emails ariaslandscaping912@gmail.com
+  var $ = function (s) { return document.querySelector(s); };
+  var form = $("#qform"), btn = $("#q-btn"), status = $("#q-status");
+  var q = new URLSearchParams(location.search);
+
+  // Meta Pixel: phone taps count as Contact events
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a && typeof fbq === "function") { try { fbq("track", "Contact", { content_name: "Phone call (quote page)" }); } catch (_) {} }
+  });
+  // Hide the sticky bar once the form is on screen
+  var card = $("#quote"), bar = $("#stickyBar");
+  if ("IntersectionObserver" in window && card && bar) {
+    new IntersectionObserver(function (es) { bar.style.display = es[0].isIntersecting ? "none" : ""; }, { threshold: 0.25 }).observe(card);
+  }
+
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+  function setBad(field, bad) { field.classList.toggle("bad", !!bad); }
+  function validate() {
+    var ok = true;
+    var name = $("#q-name"), phone = $("#q-phone"), addr = $("#q-address");
+    var svc = document.querySelectorAll('#q-services input:checked');
+    setBad(name.closest(".field"), !name.value.trim()); if (!name.value.trim()) ok = false;
+    var pd = digits(phone.value); var badPhone = pd.length < 10 || pd.length > 11;
+    setBad(phone.closest(".field"), badPhone); if (badPhone) ok = false;
+    setBad(addr.closest(".field"), addr.value.trim().length < 5); if (addr.value.trim().length < 5) ok = false;
+    setBad($("#q-services").closest(".field"), !svc.length); if (!svc.length) ok = false;
+    return ok;
+  }
+  document.querySelectorAll("#qform input, #qform select").forEach(function (el) {
+    el.addEventListener("input", function () { var f = el.closest(".field"); if (f) f.classList.remove("bad"); });
+  });
+
+  var sending = false;
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (sending) return;
+    status.classList.remove("show"); status.textContent = "";
+    if (!validate()) { var firstBad = form.querySelector(".field.bad"); if (firstBad) firstBad.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+
+    var name = $("#q-name").value.trim(), phone = $("#q-phone").value.trim(), address = $("#q-address").value.trim();
+    var services = Array.prototype.map.call(document.querySelectorAll('#q-services input:checked'), function (c) { return c.value; }).join(", ");
+    var timeline = $("#q-when").value;
+
+    sending = true; btn.disabled = true; btn.textContent = "Sending…";
+
+    // 1) Email to Carlos via Formspree (same field names the main form uses so the email reads the same)
+    var fd = new FormData();
+    fd.append("_subject", "NEW LANDSCAPING REQUEST — " + name + " (quote page)");
+    fd.append("_gotcha", $("#q-web").value);
+    fd.append("Customer Name", name);
+    fd.append("Phone", phone);
+    fd.append("Service Address", address);
+    fd.append("Selected Services", services);
+    fd.append("Requested Timeframe", timeline);
+    fd.append("Source", "Quote landing page" + (q.get("utm_source") ? " / " + q.get("utm_source") : ""));
+
+    var ok = false;
+    try {
+      var res = await fetch(FORM_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      ok = res.ok;
+    } catch (_) { ok = false; }
+
+    // 2) Tracker intake (non-blocking, never affects the customer)
+    try {
+      fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({
+        name: name, phone: phone, street: address, service: services, timeline: timeline,
+        scope: "Quote landing page", page: location.href,
+        utm_source: q.get("utm_source") || "", fbclid: q.get("fbclid") || "", gclid: q.get("gclid") || "", _gotcha: $("#q-web").value
+      }) }).catch(function () {});
+    } catch (_) {}
+
+    if (ok) {
+      // 3) Meta Pixel lead
+      try { if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Quote landing page", content_category: services }); } catch (_) {}
+      form.style.display = "none";
+      var done = $("#qdone"); done.classList.add("show"); done.focus();
+      $("#quote").scrollIntoView({ block: "start", behavior: "smooth" });
+    } else {
+      sending = false; btn.disabled = false; btn.textContent = "Get my free quote";
+      status.textContent = "Sorry, that didn't go through. Try again or just call Carlos at 912-656-4577.";
+      status.classList.add("show");
+    }
+  });
+})();
+</script>
+</body>
+</html>
